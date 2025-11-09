@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مواقع تساعد الطالب في دراستة - جامعة جنوب الوادي الأهلية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1877f2; 
+            --secondary-color: #1a6ed8;
+            --accent-color: #f0f2f5;
+            --text-color: #333;
+            --light-text: #65676b;
+            --white: #ffffff;
+            --gray: #f5f7fa;
+            --facebook-blue: #1877f2;
+            --website-orange: #ff7b00;
+            --filter-active: #1877f2;
+            --filter-inactive: #e9ecef;
+            --courses-color: #4267B2;
+            --activities-color: #E44D26;
+            --university-color: #00A859;
+            --all-color: #6c5ce7;
+            --government-color: #00b894;
+            --online-courses-color: #fd79a8;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--gray);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .university-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            overflow: hidden;
+            background-color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .university-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .tagline {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem;
+            flex: 1;
+        }
+        
+        .intro {
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .intro h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* تصفية الأزرار */
+        .filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 1.5rem 0;
+        }
+        
+        .filter-btn {
+            padding: 12px 25px;
+            border: 2px solid var(--filter-inactive);
+            border-radius: 30px;
+            background-color: var(--white);
+            color: var(--text-color);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .filter-btn.active {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .filter-btn[data-filter="all"].active {
+            background-color: var(--all-color);
+            color: white;
+            border-color: var(--all-color);
+        }
+        
+        .filter-btn[data-filter="courses"].active {
+            background-color: var(--courses-color);
+            color: white;
+            border-color: var(--courses-color);
+        }
+        
+        .filter-btn[data-filter="activities"].active {
+            background-color: var(--activities-color);
+            color: white;
+            border-color: var(--activities-color);
+        }
+        
+        .filter-btn[data-filter="university"].active {
+            background-color: var(--university-color);
+            color: white;
+            border-color: var(--university-color);
+        }
+        
+        .content-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+        
+        .category-section {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .category-section.full-width {
+            width: 100%;
+        }
+        
+        .category-header {
+            color: var(--white);
+            padding: 1.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.1rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .category-header.government {
+            background-color: var(--government-color);
+        }
+        
+        .category-header.online-courses {
+            background-color: var(--online-courses-color);
+        }
+        
+        .category-header.activities {
+            background-color: var(--activities-color);
+        }
+        
+        .category-header.university {
+            background-color: var(--university-color);
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            align-items: stretch; 
+        }
+        
+        .resource-card {
+            background-color: var(--accent-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%; 
+        }
+        
+        .resource-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+        }
+        
+        .resource-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover; 
+            border-bottom: 2px solid #ddd;
+        }
+        
+        .resource-content {
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        
+        .resource-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: color 0.2s;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .resource-link:hover {
+            color: var(--secondary-color);
+            text-decoration: underline;
+        }
+        
+        .resource-description {
+            font-size: 0.9rem;
+            color: var(--light-text);
+            margin-bottom: 15px;
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+        
+        .resource-type {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-block;
+            width: fit-content;
+        }
+        
+        .type-facebook {
+            background-color: var(--facebook-blue);
+            color: white;
+        }
+        
+        .type-website {
+            background-color: var(--website-orange);
+            color: white;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 3rem;
+            background-color: var(--white);
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .no-results i {
+            font-size: 3rem;
+            color: var(--light-text);
+            margin-bottom: 1rem;
+        }
+        
+        .no-results p {
+            color: var(--light-text);
+            font-size: 1.2rem;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: auto;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .filters {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .filter-btn {
+                width: 80%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-text">مواقع تساعد الطالب في دراستك اكاديميآ</div>
+        <div class="tagline">جامعة جنوب الوادي الأهلية</div>
+    </header>
+    
+    <div class="container">
+        <div class="intro">
+            <h2>مرحباً بك في الموقع </h2>
+            <p>هذا الموقع مخصص لطلاب جامعة جنوب الوادي الأهلية ويجمع أهم صفحات ومجموعات الفيس بوك التعليمية المفيدة لمساعدتك في دراستك الجامعية.</p>
+        </div>
+        
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">
+                <i class="fas fa-layer-group"></i> عرض الكل
+            </button>
+            <button class="filter-btn" data-filter="courses">
+                <i class="fas fa-graduation-cap"></i> الكورسات التعليمية
+            </button>
+            <button class="filter-btn" data-filter="activities">
+                <i class="fas fa-users"></i> الأنشطة الطلابية
+            </button>
+            <button class="filter-btn" data-filter="university">
+                <i class="fas fa-university"></i> مواقع الجامعة
+            </button>
+        </div>
+        
+        <div class="content-container">
+            <div class="category-section courses" data-category="courses">
+                <div class="category-header government">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>منصات تعليمية حكومية</span>
+                </div>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <img src="وزاره التعليم العالي والبحث العلمي.jpeg" alt="وزارة التعليم العالي" class="resource-image">
+                        <div class="resource-content">
+                            <a href="https://www.mohe.gov.eg" target="_blank" class="resource-link">
+                                <i class="fas fa-globe"></i> وزارة التعليم العالي المصرية
+                            </a>
+                            <p class="resource-description">الموقع الرسمي لوزارة التعليم العالي والبحث العلمي</p>
+                            <span class="resource-type type-website">موقع إلكتروني</span>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <img src="كورسات مصر الرقمية.jpeg" class="resource-image" alt="كورسات مصر الرقمية">
+                        <div class="resource-content">
+                            <a href="https://maharatech.gov.eg/?lang=ar" target="_blank" class="resource-link">
+                                <i class="fas fa-globe"></i> كورسات مصر الرقمية
+                            </a>
+                            <p class="resource-description">منصة تعليمية تقدم كورسات من أفضل الجامعات العالمية</p>
+                            <span class="resource-type type-website">موقع إلكتروني</span>
+                        </div>
+                    </div>
+
+
+                    <div class="resource-card">
+                        <img src="بنك المعرفة المصري.jpeg" class="resource-image" alt="بنك المعرفة المصري">
+                        <div class="resource-content">
+                            <a href="https://www.ekb.eg" target="_blank" class="resource-link">
+                                <i class="fas fa-globe"></i> بنك المعرفة المصري
+                            </a>
+                            <p class="resource-description">بوابة المعرفة والبحث العلمي لجميع المصريين</p>
+                            <span class="resource-type type-website">موقع إلكتروني</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="category-section courses" data-category="courses">
+                <div class="category-header online-courses">
+                    <i class="fas fa-laptop-code"></i>
+                    <span>كورسات مجانية أونلاين</span>
+                </div>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <img src="Coursera.png" class="resource-image" alt="Coursera">
+                        <div class="resource-content">
+                            <a href="https://www.coursera.org" target="_blank" class="resource-link">
+                                <i class="fas fa-globe"></i> Coursera
+                            </a>
+                            <p class="resource-description">منصة عالمية تقدم آلاف الكورسات المجانية والمدفوعة</p>
+                            <span class="resource-type type-website">موقع إلكتروني</span>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <img src="edx.jpeg" class="resource-image" alt="edX">
+                        <div class="resource-content">
+                            <a href="https://www.edx.org" target="_blank" class="resource-link">
+                                <i class="fas fa-globe"></i> edX
+                            </a>
+                            <p class="resource-description">منصة تعليمية تقدم كورسات من أفضل الجامعات العالمية</p>
+                            <span class="resource-type type-website">موقع إلكتروني</span>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-card">
+                        <img src="FutureLearn.jpeg" class="resource-image" alt="FutureLearn">
+                        <div class="resource-content">
+                            <a href="https://www.futurelearn.com" target="_blank" class="resource-link">
+                                <i class="fas fa-globe"></i> FutureLearn
+                            </a>
+                            <p class="resource-description">منصة بريطانية للتعلم الإلكتروني</p>
+                            <span class="resource-type type-website">موقع إلكتروني</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <img src="Dandara Al-Ebdaa - دندرة الإبداع.jpeg" class="resource-image" alt="Dandara Al-Ebdaa - دندرة الإبداع">
+                        <div class="resource-content">
+                            <a href="https://www.facebook.com/Dandara.AlEbdaa" target="_blank" class="resource-link">
+                                <i class="fas fa-globe"></i> Dandara Al-Ebdaa - دندرة الإبداع
+                            </a>
+                            <p class="resource-description">شركة دندرة الإبداع للتدريبات والاستشارات وإقامة المعارض</p>
+                            <span class="resource-type type-facebook">صفحة فيس بوك</span>
+                        </div>
+                    </div>
+
+                    <div class="resource-card">
+                        <img src="Creativa Hub Qena  .png" class="resource-image" alt="Creativa Hub Qena">
+                        <div class="resource-content">
+                            <a href="https://www.facebook.com/CreativaHubQena" target="_blank" class="resource-link">
+                                <i class="fas fa-globe"></i> Creativa Hub Qena 
+                            </a>
+                            <p class="resource-description">مراكز إبداع مصر الرقمية Creativa، التابعة لمركز الإبداع التكنولوجي وريادة الأعمال TIEC</p>
+                            <span class="resource-type type-facebook">صفحة فيس بوك</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="category-section activities" data-category="activities">
+                <div class="category-header activities">
+                    <i class="fas fa-users"></i>
+                    <span>الأنشطة الطلابية</span>
+                </div>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <img src="أسره طلاب من أجل مصر جامعة جنوب الوادى الاهلية.jpeg" class="resource-image" alt="أسره طلاب من أجل مصر جامعة جنوب الوادى الاهلية">
+                        <div class="resource-content">
+                            <a href="https://www.facebook.com/profile.php?id=61554096008700" target="_blank" class="resource-link">
+                                <i class="fas fa-globe"></i> أسره طلاب من أجل مصر جامعة جنوب الوادى الاهلية  
+                            </a>
+                            <p class="resource-description">اسرة "طلاب من أجل مصر" بجامعة جنوب الوادي الأهلية هي مبادرة طلابية تهدف إلى ترسيخ الوعي الوطني والانتماء لدى الطلاب، وتشجيعهم على المشاركة الفعالة في تنمية مجتمعاتهم والمساهمة في تحقيق رؤية مصر 2030 للتنمية المستدامة</p>
+                            <span class="resource-type type-facebook">صفحة فيس بوك</span>
+                        </div>
+                    </div>
+                    
+                    </div>
+
+                </div>
+            </div>
+            
+            <div class="category-section university" data-category="university">
+                <div class="category-header university">
+                    <i class="fas fa-university"></i>
+                    <span>مواقع وصفحات الجامعة الرسمية</span>
+                </div>
+
+
+                    <div class="resource-card">
+                        <img src="جامعة جنوب الوادي الاهلية.jpeg" class="resource-image" alt="جامعه جنوب الوادي الاهلية">
+                        <div class="resource-content">
+                            <a href="https://credit.svnu.edu.eg/static/index.html" target="_blank" class="resource-link">
+                                <i class="fas fa-globe"></i> موقع ابن الهيثم لشئون الطلاب
+                            </a>
+                            <p class="resource-description">نظام ابن الهيثم في جامعة جنوب الوادي هو نظام متكامل لإدارة وشئون الطلاب الأكاديمية والإدارية. يوفر النظام أدوات لإدارة عمليات التسجيل، رصد الدرجات، طباعة البطاقات، توزيع أرقام الجلوس، وإعلان النتائج عبر الإنترنت. كما يمكّن الطلاب من الاطلاع على بياناتهم ونتائجهم، ويقدم واجهات خاصة لأعضاء هيئة التدريس والمشرفين، ويدعم الدراسات العليا، ويعزز التحول الرقمي داخل الجامعة</p>
+                            <span class="resource-type type-website">موقع إلكتروني</span>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <div class="no-results">
+            <i class="fas fa-search"></i>
+            <p>لا توجد نتائج مطابقة للبحث</p>
+        </div>
+    </div>
+    
+    <footer>
+    </footer>
+
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const categorySections = document.querySelectorAll('.category-section');
+        const noResults = document.querySelector('.no-results');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                const filter = button.getAttribute('data-filter');
+                let visibleCount = 0;
+                
+                categorySections.forEach(section => {
+                    if (filter === 'all') {
+                        section.classList.remove('hidden');
+                        section.classList.add('full-width');
+                        visibleCount++;
+                    } else {
+                        if (section.getAttribute('data-category') === filter) {
+                            section.classList.remove('hidden');
+                            section.classList.add('full-width');
+                            visibleCount++;
+                        } else {
+                            section.classList.add('hidden');
+                            section.classList.remove('full-width');
+                        }
+                    }
+                });
+                
+                if (visibleCount === 0) {
+                    noResults.style.display = 'block';
+                } else {
+                    noResults.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
